@@ -1,0 +1,45 @@
+{
+  "ArkTS Page (Entry Component)": {
+    "prefix": "oh-page",
+    "body": [
+      "@Entry",
+      "@Component",
+      "struct ${1:Index} {",
+      "  @State message: string = 'Hello World';",
+      "",
+      "  build() {",
+      "    Column() {",
+      "      Text(this.message)",
+      "        .fontSize(20)",
+      "        .fontWeight(FontWeight.Bold)",
+      "    }",
+      "    .width('100%')",
+      "    .height('100%')",
+      "    .justifyContent(FlexAlign.Center)",
+      "  }",
+      "}"
+    ],
+    "description": "生成一个基础的 @Entry @Component 页面"
+  },
+  "ArkTS Component": {
+    "prefix": "oh-component",
+    "body": [
+      "@Component",
+      "export struct ${1:MyComponent} {",
+      "  @Prop ${2:title}: string = '';",
+      "",
+      "  build() {",
+      "    Column() {",
+      "      Text(this.${2:title})",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "description": "生成一个可复用的 ArkTS 组件"
+  },
+  "Hilog Debug": {
+    "prefix": "oh-log",
+    "body": "hilog.info(0x0000, '${1:testTag}', '%{public}s', ${2:'message'});",
+    "description": "hilog 日志语句"
+  }
+}

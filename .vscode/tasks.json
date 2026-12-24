@@ -1,0 +1,175 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "HarmonyOS: 安装依赖 (ohpm install --all)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "source \"$HOME/project/openHarmony/scripts/harmony-env.sh\" && ohpm install --all"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 构建 HAP (Debug)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/build.sh\" --project \"${workspaceFolder}\" --mode debug"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 构建 HAP (Release)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/build.sh\" --project \"${workspaceFolder}\" --mode release"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 构建 APP (Release)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/build.sh\" --project \"${workspaceFolder}\" --task assembleApp --mode release"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 清理",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/clean.sh\" --project \"${workspaceFolder}\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 代码检查 (codelinter)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/lint.sh\" --project \"${workspaceFolder}\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 代码检查并自动修复 (codelinter --fix)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/lint.sh\" --project \"${workspaceFolder}\" --fix"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 跨语言检查 (codescanner)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/codescanner.sh\" --project \"${workspaceFolder}\" -f html -o \"${workspaceFolder}/codescanner/reports\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 查看 Hvigor 任务",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/build.sh\" --project \"${workspaceFolder}\" --task tasks"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 生成 ArkTSDoc",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "mkdir -p \"${workspaceFolder}/docs/arktsdoc\" && exec \"$HOME/project/openHarmony/scripts/arktsdoc.sh\" -w \"${workspaceFolder}\" -i entry -d \"${workspaceFolder}/docs/arktsdoc\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 列出设备",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/devices.sh\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 连接模拟器 (5555)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/emulator.sh\" connect 5555"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 安装 HAP 到设备",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/install-hap.sh\" --project \"${workspaceFolder}\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 启动应用",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/run-app.sh\" --project \"${workspaceFolder}\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 构建 + 安装 + 启动 (Debug)",
+      "type": "shell",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "HarmonyOS: 构建 HAP (Debug)",
+        "HarmonyOS: 安装 HAP 到设备",
+        "HarmonyOS: 启动应用"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 停止应用",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/stop-app.sh\" --project \"${workspaceFolder}\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 卸载应用",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/uninstall-app.sh\" --project \"${workspaceFolder}\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HarmonyOS: 查看设备日志 (hilog)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "exec \"$HOME/project/openHarmony/scripts/logs.sh\""],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": false },
+      "problemMatcher": []
+    }
+  ]
+}
