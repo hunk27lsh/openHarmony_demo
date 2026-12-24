@@ -8,7 +8,6 @@ struct Index {
   build() {
     RelativeContainer() {
       Text(this.message)
-        .id('HelloWorld')
         .fontSize($r('app.float.page_text_font_size'))
         .fontWeight(FontWeight.Bold)
         .alignRules({
@@ -20,7 +19,7 @@ struct Index {
         })
       Button() {
         Text('Next')
-          .fontSize(50)
+          .fontSize(30)
           .fontWeight(FontWeight.Bold)
       }
       .type(ButtonType.Capsule)

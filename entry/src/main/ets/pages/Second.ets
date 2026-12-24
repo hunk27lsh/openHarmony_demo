@@ -11,6 +11,10 @@ struct Second {
         Text(this.message)
           .fontSize(50)
           .fontWeight(FontWeight.Bold)
+          .alignRules({
+          center: { anchor: '__container__', align: VerticalAlign.Center },
+          middle: { anchor: '__container__', align: HorizontalAlign.Center }
+          })
         Button() {
           Text('Back')
             .fontSize(30)
@@ -18,11 +22,11 @@ struct Second {
         }
         .type(ButtonType.Capsule)
         .margin({
-          top: 20
-        })
-        .backgroundColor('#0D9FFB')
-        .width('40%')
-        .height('5%')
+        top: 10
+      })
+      .backgroundColor('#0D9FFB')
+      .width('40%')
+      .height('5%')
         .onClick(() => {
             this.handleBack();
         }
