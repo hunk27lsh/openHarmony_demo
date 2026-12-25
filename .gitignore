@@ -1,13 +1,13 @@
-/node_modules
-/oh_modules
-/local.properties
-/.idea
-**/build
-/.hvigor
-.cxx
-/.clangd
-/.clang-format
-/.clang-tidy
-**/.test
-/.appanalyzer
+# Keep hello-harmony out of this repository for now
+/hello-harmony/
+
+# Common build outputs and local config for HarmonyOS projects
+**/node_modules/
+**/oh_modules/
+**/build/
+**/.hvigor/
+**/.preview/
+**/.test/
+**/.appanalyzer/
+**/local.properties
 .vscode/
