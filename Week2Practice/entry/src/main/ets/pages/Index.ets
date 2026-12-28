@@ -1,9 +1,12 @@
 import { common } from '@kit.AbilityKit';
+import { Album, ALBUMS, INITIAL_COUNT } from '../model/Albums';
+import { Selection } from './Selection';
 
 @Entry
 @Component
 struct Index {
-  private paths: NavPathStack = new NavPathStack();
+  @Provide paths: NavPathStack = new NavPathStack();
+  @State albums: Album[] = ALBUMS.slice(0, INITIAL_COUNT);
   @State exitFailed: boolean = false;
 
   private async exitPlayer(): Promise<void> {
@@ -16,11 +19,13 @@ struct Index {
   }
 
   @Builder
-  destination(name: string) {
+  destination(name: string, album: Album) {
     if (name === 'Selection') {
+      Selection({ albums: $albums })
+    } else if (name === 'Displaying') {
       NavDestination() {
       }
-      .title('图片集选择')
+      .title(album.name)
     }
   }
 
