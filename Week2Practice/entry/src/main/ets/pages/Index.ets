@@ -1,5 +1,6 @@
 import { common } from '@kit.AbilityKit';
 import { Album, ALBUMS, INITIAL_COUNT } from '../model/Albums';
+import { Displaying } from './Displaying';
 import { Selection } from './Selection';
 
 @Entry
@@ -24,9 +25,7 @@ struct Index {
     if (name === 'Selection') {
       Selection({ albums: $albums, availableAlbums: this.availableAlbums })
     } else if (name === 'Displaying') {
-      NavDestination() {
-      }
-      .title(album.name)
+      Displaying({ album: album })
     }
   }
 
