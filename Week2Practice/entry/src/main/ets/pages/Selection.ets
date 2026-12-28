@@ -5,14 +5,25 @@ import { Album, ALBUMS } from '../model/Albums';
 export struct Selection {
   @Consume paths: NavPathStack;
   @Link albums: Album[];
+  @Require availableAlbums: Album[];
   private scroller: Scroller = new Scroller();
 
   private addAlbum(): void {
-    if (this.albums.length >= ALBUMS.length) {
+    const next = this.availableAlbums.shift();
+    if (!next) {
       return;
     }
-    this.albums.push(ALBUMS[this.albums.length]);
+    this.albums.push(next);
     this.scroller.scrollEdge(Edge.Bottom);
+  }
+
+  private deleteAlbum(album: Album): void {
+    // 按图片集而非旧下标删除，拖动排序后仍能定位原卡片。
+    const index = this.albums.findIndex((item: Album) => item.name === album.name);
+    if (index >= 0) {
+      const removed = this.albums.splice(index, 1)[0];
+      this.availableAlbums.push(removed);
+    }
   }
 
   private moveAlbum(from: number, to: number): void {
@@ -20,6 +31,20 @@ export struct Selection {
     const moved = reordered.splice(from, 1)[0];
     reordered.splice(to, 0, moved);
     this.albums = reordered;
+  }
+
+  @Builder
+  deleteButton(album: Album) {
+    Button('删除', { type: ButtonType.Normal })
+      .width(72)
+      .height('100%')
+      .margin({ left: 10 })
+      .borderRadius(20)
+      .backgroundColor('#C33D4A')
+      .fontColor(Color.White)
+      .fontSize(16)
+      .accessibilityText(`删除${album.name}`)
+      .onClick(() => this.deleteAlbum(album))
   }
 
   @Builder
@@ -68,7 +93,7 @@ export struct Selection {
     NavDestination() {
       Column() {
         AlbumHeader({ title: '图片集选择', count: `${this.albums.length} / ${ALBUMS.length}` })
-        Text('长按图片集可拖动排序')
+        Text(this.albums.length > 0 ? '长按拖动排序，左滑删除图片集' : '暂无图片集，点击下方按钮添加')
           .width('90%')
           .fontSize(14)
           .fontColor('#607C86')
@@ -80,6 +105,7 @@ export struct Selection {
               this.albumCard(album)
             }
             .height('17.5%')
+            .swipeAction({ end: () => this.deleteButton(album), edgeEffect: SwipeEdgeEffect.None })
           }, (album: Album) => album.name)
           .onMove((from: number, to: number) => this.moveAlbum(from, to))
 

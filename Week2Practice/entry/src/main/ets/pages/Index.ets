@@ -7,6 +7,7 @@ import { Selection } from './Selection';
 struct Index {
   @Provide paths: NavPathStack = new NavPathStack();
   @State albums: Album[] = ALBUMS.slice(0, INITIAL_COUNT);
+  private availableAlbums: Album[] = ALBUMS.slice(INITIAL_COUNT);
   @State exitFailed: boolean = false;
 
   private async exitPlayer(): Promise<void> {
@@ -21,7 +22,7 @@ struct Index {
   @Builder
   destination(name: string, album: Album) {
     if (name === 'Selection') {
-      Selection({ albums: $albums })
+      Selection({ albums: $albums, availableAlbums: this.availableAlbums })
     } else if (name === 'Displaying') {
       NavDestination() {
       }
