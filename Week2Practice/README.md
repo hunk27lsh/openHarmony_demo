@@ -41,7 +41,7 @@ Week2Practice/
 
 ## 构建与运行
 
-以下命令在仓库根 `projects/` 执行：
+以下命令在个人项目根目录中配置了相关CLI工具封装脚本，通过相关脚本运行。
 
 ```bash
 bash ../scripts/build.sh --project Week2Practice --mode debug
@@ -57,7 +57,7 @@ bash ../scripts/install-hap.sh --project Week2Practice --target 127.0.0.1:5555
 bash ../scripts/run-app.sh --project Week2Practice --target 127.0.0.1:5555
 ```
 
-Linux 模拟器可以直接安装 Debug 未签名 HAP；真机调试需要配置签名。
+Linux 模拟器可以直接安装 Debug 未签名 HAP，真机调试需要配置签名。
 
 ## 素材
 
