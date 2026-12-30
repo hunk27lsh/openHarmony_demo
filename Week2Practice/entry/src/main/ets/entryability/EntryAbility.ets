@@ -1,6 +1,7 @@
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const DOMAIN = 0x0000;
 
@@ -28,6 +29,21 @@ export default class EntryAbility extends UIAbility {
         return;
       }
       hilog.info(DOMAIN, 'testTag', 'Succeeded in loading the content.');
+
+      try {
+        const mainWindow: window.Window = windowStage.getMainWindowSync();
+        mainWindow.setWindowBackgroundColor('#071A2A');
+        mainWindow.setWindowSystemBarProperties({
+          statusBarColor: '#071A2A',
+          statusBarContentColor: '#F3F8FA',
+          navigationBarColor: '#071A2A',
+          navigationBarContentColor: '#F3F8FA'
+        }).catch((error: BusinessError) => {
+          hilog.error(DOMAIN, 'GameGallery', 'Failed to style system bars. Cause: %{public}s', JSON.stringify(error));
+        });
+      } catch (error) {
+        hilog.error(DOMAIN, 'GameGallery', 'Failed to style window. Cause: %{public}s', JSON.stringify(error));
+      }
     });
   }
 

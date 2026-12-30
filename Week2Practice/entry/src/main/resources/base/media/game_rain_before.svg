@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4160"/><stop offset="1" stop-color="#4C7485"/></linearGradient></defs>
+  <rect width="640" height="800" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="640" height="800" fill="#223751"/>
+  <path d="M0 411 H640 V800 H0Z" fill="#172B41"/>
+  <rect x="46" y="286" width="119" height="190" rx="8" fill="#13273E"/>
+  <rect x="486" y="257" width="154" height="230" rx="8" fill="#13273E"/>
+  <g fill="#F2BD7C" opacity="0.7">
+    <rect x="68" y="315" width="28" height="41" rx="4"/>
+    <rect x="115" y="375" width="26" height="37" rx="4"/>
+    <rect x="512" y="295" width="34" height="43" rx="4"/>
+    <rect x="571" y="361" width="36" height="47" rx="4"/>
+  </g>
+  <path d="M0 552 Q122 488 249 527 Q394 473 542 529 Q590 513 640 522 V800 H0Z" fill="#254B62"/>
+  <path d="M0 641 Q126 590 281 623 Q425 575 640 614 V800 H0Z" fill="#12364F"/>
+  <ellipse cx="318" cy="588" rx="163" ry="51" fill="#E28A70" opacity="0.18"/>
+  <path d="M74 427 Q107 312 277 278 Q439 248 545 366 L580 444 Q499 474 356 452 Q211 452 74 427Z" fill="#E18A6B"/>
+  <path d="M279 278 Q310 352 279 446 M70 427 Q247 395 398 436 Q493 452 580 444" fill="none" stroke="#8D4D49" stroke-width="3" opacity="0.55"/>
+  <path d="M201 342 Q277 312 389 311" fill="none" stroke="#F4C09C" stroke-width="14" stroke-linecap="round" opacity="0.72"/>
+  <path d="M345 447 L345 580 Q345 619 300 617 Q269 616 269 583" fill="none" stroke="#EED5AE" stroke-width="9" stroke-linecap="round"/>
+  <path d="M288 422 Q250 363 199 350" fill="none" stroke="#F1C7A5" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="193" cy="349" r="11" fill="#F7D7B9"/>
+  <ellipse cx="337" cy="651" rx="130" ry="16" fill="#3C6B7C" opacity="0.52"/>
+  <path d="M215 658 Q300 642 392 658 M284 687 Q334 678 387 688" fill="none" stroke="#A8C9CC" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+
+  <line x1="48" y1="70" x2="28" y2="127" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.36"/>
+  <line x1="126" y1="106" x2="106" y2="163" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.28"/>
+  <line x1="200" y1="58" x2="180" y2="115" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.34"/>
+  <line x1="281" y1="126" x2="261" y2="183" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+  <line x1="355" y1="74" x2="335" y2="131" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+  <line x1="432" y1="42" x2="412" y2="99" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.34"/>
+  <line x1="501" y1="95" x2="481" y2="152" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.24"/>
+  <line x1="579" y1="60" x2="559" y2="117" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.36"/>
+  <line x1="593" y1="188" x2="573" y2="245" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.28"/>
+  <line x1="86" y1="201" x2="66" y2="258" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.32"/>
+  <line x1="230" y1="201" x2="210" y2="258" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.25"/>
+  <line x1="414" y1="200" x2="394" y2="257" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+  <line x1="596" y1="322" x2="576" y2="379" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.24"/>
+  <line x1="60" y1="336" x2="40" y2="393" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.22"/>
+  <line x1="458" y1="135" x2="438" y2="192" stroke="#CDE2E8" stroke-width="2.5" stroke-linecap="round" opacity="0.24"/>
+  <circle cx="135" cy="710" r="4" fill="#9AC4D1" opacity="0.36"/>
+  <circle cx="509" cy="707" r="3" fill="#9AC4D1" opacity="0.36"/>
+  <circle cx="213" cy="730" r="2.6" fill="#9AC4D1" opacity="0.36"/>
+  <circle cx="447" cy="732" r="2" fill="#9AC4D1" opacity="0.36"/>
+  <circle cx="581" cy="649" r="3" fill="#9AC4D1" opacity="0.36"/>
+</svg>

@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "module description"
+      "value": "校园独立游戏作品展厅"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "description"
+      "value": "Game Gallery 游戏作品展厅"
     },
     {
       "name": "EntryAbility_label",
-      "value": "图片播放器"
+      "value": "Game Gallery"
     }
   ]
 }
