@@ -1,6 +1,8 @@
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { CalculatorVM } from '../viewmodel/CalculatorVM';
 import { Keypad } from './Keypad';
+import { BASIC_KEYS } from './BasicKeys';
+import { CalculatorEvent } from '../viewmodel/CalculatorEvent';
 
 const LOG_DOMAIN: number = 0x0000;
 const LOG_TAG: string = 'CalculatorBoard';
@@ -20,8 +22,9 @@ export struct CalculatorBoard {
   build() {
     Column({ space: 16 }) {
       Keypad({
-        onKey: (key: string) => {
-          this.snapshot = this.snapshot.press(key);
+        keys: BASIC_KEYS,
+        onEvent: (event: CalculatorEvent) => {
+          this.snapshot = this.snapshot.dispatch(event);
         }
       })
     }

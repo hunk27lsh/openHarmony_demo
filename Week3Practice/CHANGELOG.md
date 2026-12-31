@@ -13,3 +13,4 @@
 - 新增 `BinaryOperator` 数值枚举与 `CalculatorEvent` 强类型按键契约（`Action`、`InputDigit`、`SelectOperator`）。
 - 引入不可变 `CalculatorPhase` 阶段与语义计算方法；计算展示逻辑移出 Model。
 - CalculatorVM.dispatch 按类型分派事件，统一生成显示快照和最近算式。
+- 基础键位配置外置；键盘派发强类型事件，移除字符串按键接口。

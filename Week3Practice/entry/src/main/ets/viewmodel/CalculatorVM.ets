@@ -77,38 +77,6 @@ export class CalculatorVM {
       ? `${state.value.display()} ${symbol(state.operator)} ${state.input}`
       : '';
   }
-
-  press(key: string): CalculatorVM {
-    /*
-     * 临时保留字符串按键入口，供旧界面编译；下一步删除。
-     */
-    if (key === 'AC') {
-      return this.dispatch(Action.Clear);
-    }
-    if (key.length === 1 && key >= '0' && key <= '9') {
-      return this.dispatch(new InputDigit(Number(key)));
-    }
-    switch (key) {
-      case '.':
-        return this.dispatch(Action.InputDecimal);
-      case '⌫':
-        return this.dispatch(Action.Backspace);
-      case '±':
-        return this.dispatch(Action.ToggleSign);
-      case '+':
-        return this.dispatch(new SelectOperator(BinaryOperator.Add));
-      case '−':
-        return this.dispatch(new SelectOperator(BinaryOperator.Subtract));
-      case '×':
-        return this.dispatch(new SelectOperator(BinaryOperator.Multiply));
-      case '÷':
-        return this.dispatch(new SelectOperator(BinaryOperator.Divide));
-      case '=':
-        return this.dispatch(Action.Evaluate);
-      default:
-        return this;
-    }
-  }
 }
 
 function symbol(operator: BinaryOperator): string {
