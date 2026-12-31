@@ -235,7 +235,7 @@ Image($r('app.media.logo'))
 - 普通成员变量变化不会自动刷新 UI。
 - 第二周先掌握 `number`、`string`、`boolean`、简单数组。
 - 数组常用修改：整体赋值 `this.items = [...]`、`push`、`splice`。
-- 父子组件传值、深层对象观测等状态管理，第三周再深入。
+- 父子组件传值和深层对象观测见[组件状态管理](#组件状态管理v1--v2)。
 
 文档: [@State 装饰器](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-state)
 
@@ -445,3 +445,149 @@ Repeat<string>(this.items)
 - `WaterFlow` 的 `sections` 分组 `itemsCount` 总和与数据源总数不一致，可能布局异常或空白。
 - `WaterFlow` 图片加载后高度变化导致界面跳动，应固定宽高、占位或使用 `onGetItemMainSizeByIndex`。
 - `LazyForEach` 用 index 或不稳定 key，插入、删除、排序后出现状态错乱。
+
+## 组件状态管理：V1 / V2
+
+### 状态管理怎么选
+
+- 最佳场景：计数、输入内容、收藏标记等变化后需要更新界面的数据。组件自己用的状态留在组件内，多个组件共同使用时提升到最近的共同父组件或页面 ViewModel。
+- 先找出状态的所有者，再看数据怎么传。显示组件读取父组件传入的数据，交互组件通过回调报告动作。需要让子组件直接编辑同一份状态时，再使用双向绑定。
+- 界面刷新要看两个地方。一是变化的值有没有被观察，二是界面有没有读取这个值。在事件回调里更新状态，`build()` 根据状态描述界面。
+
+| 场景 | V1 | V2 |
+|---|---|---|
+| 自定义组件 | `@Component` | `@ComponentV2` |
+| 组件拥有、变化后要刷新界面的值 | `@State`，可从父组件初始化 | `@Local`，组件内部初始化和管理 |
+| 父组件向子组件传展示值 | `@Prop` 单向同步，子组件局部修改不回写 | `@Param` 接收父组件输入，子组件不能给该属性重新赋值 |
+| 子组件更新父状态 | `@Link` 双向同步，例如父组件传入 `$snapshot` | `@Event` 上报修改请求，父组件更新状态，再通过 `@Param` 下发 |
+| 观察对象字段 | `@Observed` 配合 `@ObjectLink` 观察子组件接收的对象，`@Track` 标记需要精确跟踪的字段 | `@ObservedV2` 标记类，`@Trace` 标记需要观测的字段 |
+
+文档
+
+- [状态管理概述](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/arkts-state-management-overview/)
+- [状态管理 V1 到 V2 迁移指导](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-v1-v2-migration/)
+
+### @Prop 与 @Link
+
+- `@Prop` 适合只需要接收展示值的组件。子组件的局部修改留在子组件，父值下一次更新会重新同步。
+- `@Link` 适合需要编辑同一份状态的组件。父组件通过 `$变量名` 建立绑定，子组件赋值后父组件和读取该状态的其他组件一起更新。
+- V2 子组件用 `@Param` 接收父值，用 `@Event` 报告动作，在父组件的回调中写入状态。
+
+文档
+
+- [@Prop 装饰器](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-prop)
+- [@Link 装饰器](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-link)
+
+### 对象观测
+
+- 整体替换和内部修改要分开看。页面给 `@State` 或 `@Local` 重新赋一个快照，可以观察到引用变化。保留原引用并修改深层字段时，要按当前版本单独配置对象观测。
+- `@ObjectLink` 可以修改所绑定对象的属性，整个引用由父组件替换。V2 的 `@Param` 传对象时可能共享引用，仍应由所有者处理修改，避免父子组件分别写同一个业务字段。
+
+### 常见坑
+
+- 子组件改了 `@Prop`，父组件没有变化。需要回写时用 `@Link`，也可以通过回调交给父组件修改。
+- 只给外层对象加了装饰器，修改内层字段后页面没有刷新。先确定 UI 读到的字段，再检查该层对象的观测。
+
+## 集合选型与渲染：Array / Map / Set
+
+### Array / Map / Set 怎么选
+
+| 数据结构 | 最佳场景 | 常用操作 |
+|---|---|---|
+| `Array` | 有顺序、按位置读写、需要循环渲染的列表 | `items[index]`、`push`、`splice` |
+| `Map` | 通过 ID 查找条目，或记录 ID 对应的数量、状态 | `get`、`set`、`has`、`delete` |
+| `Set` | 去重或判断某个值是否已选中，例如收藏 ID | `add`、`has`、`delete`、`clear` |
+
+### Set 转数组后用 ForEach 渲染
+
+- `Set.values()` 返回值的迭代器，`Array.from()` 消费迭代器并生成数组，再交给 `ForEach`。
+- `Set.entries()` 返回 `[value, value]`，所以示例用 `item[0]` 取值。只渲染 Set 里的元素时，直接用 `Array.from(this.selectedIds.values())` 更清楚。`Map.entries()` 的两个位置分别是 key 和 value。
+- 保留 Set 负责查重和选中判断，在渲染时生成数组。列表 key 用元素值或稳定 ID，删除元素后其他项的 key 仍然一致。
+
+文档
+
+- [@State 装饰器](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-state)
+- [ForEach 循环渲染](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-rendering-control-foreach)
+
+```ts
+ForEach(Array.from(this.selectedIds.values()), (id: number) => {
+  Text(id.toString())
+}, (id: number) => id.toString())
+```
+
+## 资源引用与字符串转换
+
+- `$r('app.string.xxx')` 返回资源引用。`Text` 可以直接接收这个引用，拼接、查找等字符串操作需要先拿到解析后的文本。
+- 华为待办示例在 `aboutToAppear()` 中遍历 `planList`，用示例的 `resource.resourceToString()` 将每个资源引用解析为字符串，供后续逻辑使用。`as Resource` 只是类型断言，真正解析发生在转换函数里。
+- 组件首次 `build()` 前需要准备的数据可以在 `aboutToAppear()` 初始化。回调跟随组件实例，新建实例会再次执行。只解析资源引用，避免对已经转好的字符串重复解析。
+
+文档
+
+- [华为 MVVM 模式（V1）待办示例](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/arkts-mvvm/)
+
+## 生命周期：自定义组件 / 页面 / UIAbility
+
+### 生命周期怎么区分
+
+| 层次 | 回调 | 适用场景 |
+|---|---|---|
+| 自定义组件 | `aboutToAppear()` / `onDidBuild()` / `aboutToDisappear()` | 首次 `build()` 前初始化，首次构建完成后记日志，销毁前释放订阅或定时器 |
+| `@Entry` 页面 | `onPageShow()` / `onPageHide()` / `onBackPress()` | 记录页面显示、隐藏和返回操作，或恢复、暂停页面任务 |
+| `UIAbility` 实例 | `onCreate()` / `onDestroy()` | 初始化、释放随 Ability 实例存续的资源 |
+| `WindowStage` | `onWindowStageCreate()` / `onWindowStageDestroy()` | 加载页面内容、管理窗口相关资源 |
+| `UIAbility` 前后台 | `onForeground()` / `onBackground()` | 回到前台时恢复任务，进入后台时暂停任务 |
+
+文档
+
+- [自定义组件生命周期](https://developer.huawei.com/consumer/cn/doc/harmonyOS-guides/arkts-page-custom-components-lifecycle/)
+- [Router 页面生命周期](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/arkts-routing/)
+- [UIAbility 生命周期](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/uiability-lifecycle)
+
+### HiLog 日志调试
+
+- 最佳场景是观察页面切换、组件移除、应用前后台切换分别触发了哪些回调。日志加上页面或组件名，便于分辨事件来源。
+- 从 V1 页打开 V2 页，再返回 V1 页，`hilog` 记录了 V1 隐藏、V2 显示和 V1 再次显示。返回后 V1 的计算结果仍在，说明这次切页保留了 V1 页的状态。
+- 测组件销毁时可以用 `if/else` 实际移除组件实例，并单独看 `aboutToDisappear()` 的日志。现有记录观察到 `CalculatorBoard` 挂载，返回键场景未观察到卸载，组件销毁仍待单独验证。
+- 切到桌面再回应用，观察的是 `UIAbility` 前后台。退出并重建实例时再检查创建和销毁回调。
+
+文档
+
+- [HiLog](https://developer.huawei.com/consumer/cn/doc/harmonyOS-guides/hilog/)
+- [Week3Practice 测试记录](Week3Practice/TESTCASE.md)
+
+### 常见坑
+
+- 更新了一次状态就等 `onDidBuild()` 日志。该回调对应组件首次构建。
+- 页面隐藏后就判断组件已销毁。用 `aboutToDisappear()` 的日志单独确认组件是否被移除。
+- 在 `aboutToDisappear()` 中更新状态变量。组件销毁前集中释放订阅和定时器。
+
+## MVVM 与交互建模
+
+### MVVM 双版本对照：计算器
+
+- **Model**：`Calculator` 保存输入串、当前值、待执行运算符和阶段，按事件执行输入、退格、选运算符、求值等规则。`Rational` 保存约分后的整数比，转换为显示文本时才舍入。
+- **ViewModel**：`CalculatorVM.dispatch(event)` 接收强类型 `CalculatorEvent`，调用模型并提供 `display` 和 `expression`。状态变化时返回新快照。按键 `label` 用于显示，`event` 决定行为。
+- **View**：`Index` 用 `@State` 持有快照，经 `CalculatorBoard` 的 `@Link` 接回新快照。`IndexV2` 用 `@Local` 持有自己的快照，在键盘回调里更新。两页复用 `DisplayPanel`、`Keypad` 和键位配置。`DisplayPanel` 是 V1 组件，V2 页面复用它时只传 `expression`、`display` 两个字符串。
+- 双版本接口对照的重点是**谁持有快照、事件在哪里回写**。这里两页共用 `dispatch(event)`，各自初始化快照。V1 算出 `20` 后打开 V2，V2 从 `0` 开始，返回 V1 仍显示 `20`。
+
+文档
+
+- [项目 MVVM 架构约定](architecture.md)
+- [Week3Practice](Week3Practice/README.md)
+- [按键流程与 V2 对照](Week3Practice/REQUIREMENTS.md)
+
+### 用 ECE2700 的 FSM / HLSM 看交互
+
+- 收藏按钮可以用两态 FSM 理解。当前是未收藏或已收藏，点击触发状态翻转，按钮外观由当前状态决定。
+- 计算器用 HLSM 拆开看。`CalculatorPhase` 表示控制阶段，输入串、累积值、待执行运算符相当于数据寄存器，`Rational` 四则运算对应数据通路。按键事件触发阶段转移与数据更新，ViewModel 将结果转成显示文本。
+
+| 当前阶段 | 事件 | 下一步 |
+|---|---|---|
+| 输入数字 `EnteringNumber` | 选运算符 | 记住运算符，已有完整的待执行运算时先计算，然后等待右操作数 |
+| 等待右操作数 `WaitingForOperand` | 输入数字 | 保留左值和运算符，开始编辑右操作数 |
+| 等待右操作数 `WaitingForOperand` | 连按运算符或按等号 | 新运算符替换旧符，等号保持原状 |
+| 显示结果 `ShowingResult` | 输入数字或选运算符 | 数字开始新一轮输入，运算符使用当前结果继续计算 |
+| 错误 `Error` | 输入数字或 AC | 开始新输入或重置为 `0` |
+
+- 用一串事件验证转移和数据。`2 + 3 × 4 =` 按键顺序即时连算得到 `20`。`1 ÷ 3 × 3 =` 得到 `1`，计算过程使用精确分数，屏幕上的有限位数只用于展示。
+- 测试时分开观察计算规则和 UI 状态。模型测试检查结果和阶段转移，模拟器检查按键、页面之间的状态归属和实际触发的日志。

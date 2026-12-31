@@ -22,3 +22,11 @@
 
 ### 12.30
 - 第二周demo
+- ArkTS状态管理
+
+### 12.31（第三周）
+- ArkTS生命周期、日志和 V1 / V2 
+- MVVM 架构，View / VeiwModel / Model
+- `Array` / `Map` / `Set` 的选用，`Set` 转数组后用 `ForEach` 渲染，资源引用转字符串
+- 组件创建与销毁、页面显示与隐藏、`UIAbility` 前后台切换，用日志区分三个层次
+- 完成计算器 demo，对照 V1、V2 的状态更新方式
