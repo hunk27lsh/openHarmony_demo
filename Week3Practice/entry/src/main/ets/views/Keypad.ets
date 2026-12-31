@@ -1,14 +1,16 @@
 /**
  * 键盘配置驱动渲染，不依赖视图模型、不读取计算状态。
- * 每个键位声明 key、文案、样式与 GridItem 跨度；0 占两列。
+ * 每个键位声明 key、文案、样式与是否跨列；0 占两列。
  */
+import { CalculatorTheme } from './CalculatorTheme';
+
 export type KeyKind = 'function' | 'digit' | 'operator' | 'equals';
 
 export interface KeyConfig {
   readonly key: string;
   readonly label: string;
   readonly kind: KeyKind;
-  readonly span?: number;
+  readonly wide?: boolean;
 }
 
 export const KEYPAD_KEYS: KeyConfig[] = [
@@ -28,7 +30,7 @@ export const KEYPAD_KEYS: KeyConfig[] = [
   { key: '2', label: '2', kind: 'digit' },
   { key: '3', label: '3', kind: 'digit' },
   { key: '+', label: '+', kind: 'operator' },
-  { key: '0', label: '0', kind: 'digit', span: 2 },
+  { key: '0', label: '0', kind: 'digit', wide: true },
   { key: '.', label: '.', kind: 'digit' },
   { key: '=', label: '=', kind: 'equals' }
 ];
@@ -38,26 +40,27 @@ export struct Keypad {
   onKey: (key: string) => void = () => {};
 
   private keyBackground(kind: KeyKind): string {
-    if (kind === 'function') {
-      return '#33485E';
+    switch (kind) {
+      case 'function':
+        return CalculatorTheme.functionKeyBackground;
+      case 'operator':
+        return CalculatorTheme.operatorKeyBackground;
+      case 'equals':
+        return CalculatorTheme.equalsKeyBackground;
+      case 'digit':
+        return CalculatorTheme.digitKeyBackground;
     }
-    if (kind === 'operator') {
-      return '#0E3B4A';
-    }
-    if (kind === 'equals') {
-      return '#2BC4AD';
-    }
-    return '#233246';
   }
 
   private keyFontColor(kind: KeyKind): string {
-    if (kind === 'operator') {
-      return '#3FE0C5';
+    switch (kind) {
+      case 'operator':
+        return CalculatorTheme.operatorKeyColor;
+      case 'equals':
+        return CalculatorTheme.equalsKeyColor;
+      default:
+        return CalculatorTheme.normalKeyColor;
     }
-    if (kind === 'equals') {
-      return '#06222B';
-    }
-    return '#EAF1F7';
   }
 
   build() {
@@ -77,8 +80,8 @@ export struct Keypad {
               this.onKey(item.key);
             });
         }
-        .columnStart(item.span === 2 ? 0 : undefined)
-        .columnEnd(item.span === 2 ? 1 : undefined)
+        .columnStart(item.wide ? 0 : undefined)
+        .columnEnd(item.wide ? 1 : undefined)
       }, (item: KeyConfig) => item.key)
     }
     .columnsTemplate('1fr 1fr 1fr 1fr')

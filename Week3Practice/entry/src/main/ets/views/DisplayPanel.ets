@@ -2,6 +2,8 @@
  * 显示屏：父页面以 @Prop 传入算式与当前值（只读展示）。
  * 长数字逐步缩小字号并右对齐。
  */
+import { CalculatorTheme } from './CalculatorTheme';
+
 @Component
 export struct DisplayPanel {
   @Prop expression: string;
@@ -25,7 +27,7 @@ export struct DisplayPanel {
     Column({ space: 10 }) {
       Text(this.expression.length > 0 ? this.expression : ' ')
         .fontSize(18)
-        .fontColor('#8FB8C9')
+        .fontColor(CalculatorTheme.expressionColor)
         .maxLines(2)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .width('100%')
@@ -35,7 +37,7 @@ export struct DisplayPanel {
       Text(this.display.length > 0 ? this.display : '0')
         .fontSize(this.valueFontSize())
         .fontWeight(FontWeight.Medium)
-        .fontColor('#F2F6FA')
+        .fontColor(CalculatorTheme.resultColor)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .width('100%')
