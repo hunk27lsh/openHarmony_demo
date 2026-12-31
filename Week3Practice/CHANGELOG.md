@@ -10,3 +10,4 @@
   - 组件挂载与页面显示/隐藏输出 hilog 日志；
   - Node26 直接加载 ets 模型单元测试。
 - 整理代码风格：提取主题配色和日志常量，补充 `Rational` 零值与取反方法，测试改为表驱动。
+- 新增 `BinaryOperator` 数值枚举与 `CalculatorEvent` 强类型按键契约（`Action`、`InputDigit`、`SelectOperator`）。
