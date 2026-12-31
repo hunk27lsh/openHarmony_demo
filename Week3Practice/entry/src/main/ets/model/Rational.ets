@@ -56,7 +56,10 @@ export class Rational {
   }
 
   display(): string {
-    // 先对绝对值做整数舍入，避免小数进位和负零的特殊处理。
+    /*
+     * 显示时才把精确有理数四舍五入到最多 12 位小数并去掉尾零；
+     * 先对绝对值做整数舍入，避免小数进位和负零的特殊处理。
+     */
     const magnitude = this.n < ZERO ? -this.n : this.n;
     const rounded = (magnitude * SCALE + this.d / BigInt(2)) / this.d;
     const sign = this.n < ZERO && rounded !== ZERO ? '-' : '';
