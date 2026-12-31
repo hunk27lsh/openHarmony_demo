@@ -1,5 +1,6 @@
 import { Calculator, CalculatorPhase } from '../model/Calculator';
 import { BinaryOperator } from '../model/BinaryOperator';
+import { Action, CalculatorEvent, InputDigit, SelectOperator } from './CalculatorEvent';
 
 export class CalculatorVM {
   private readonly state: Calculator;
@@ -7,75 +8,59 @@ export class CalculatorVM {
   readonly expression: string;
 
   constructor(state: Calculator = Calculator.initial(), expression: string = '') {
+    /*
+     * 算式优先沿用调用方传入的文本，空串时按当前状态统一派生；
+     * 普通按键产生的新算式也走这里，避免多处重复排版逻辑。
+     */
     this.state = state;
     this.display = this.formatDisplay(state);
-    this.expression = expression !== '' ? expression : this.formatExpression(state);
+    this.expression = expression !== '' ? expression : this.formatFormula(state);
   }
 
-  press(key: string): CalculatorVM {
+  dispatch(event: CalculatorEvent): CalculatorVM {
     /*
-     * 临时保留字符串按键入口，供本步界面编译；下一步换 dispatch。
+     * 事件驱动入口：状态未变化时返回自身，否则按下一状态构造新算式。
      */
-    const nextState = this.nextState(key);
-    if (nextState === this.state) {
+    const next = this.nextState(event);
+    if (next === this.state) {
       return this;
     }
-    return new CalculatorVM(nextState, this.nextExpression(key, nextState));
+    return new CalculatorVM(next, this.nextExpression(event, next));
   }
 
-  private nextState(key: string): Calculator {
-    if (key === 'AC') {
-      return Calculator.initial();
+  private nextState(event: CalculatorEvent): Calculator {
+    if (event instanceof InputDigit) {
+      return this.state.inputDigit(event.digit);
     }
-    if (key.length === 1 && key >= '0' && key <= '9') {
-      return this.state.inputDigit(Number(key));
+    if (event instanceof SelectOperator) {
+      return this.state.selectOperator(event.operator);
     }
-    switch (key) {
-      case '.':
+    switch (event) {
+      case Action.InputDecimal:
         return this.state.inputDecimal();
-      case '⌫':
-        return this.state.backspace();
-      case '±':
+      case Action.ToggleSign:
         return this.state.toggleSign();
-      case '+':
-        return this.state.selectOperator(BinaryOperator.Add);
-      case '−':
-        return this.state.selectOperator(BinaryOperator.Subtract);
-      case '×':
-        return this.state.selectOperator(BinaryOperator.Multiply);
-      case '÷':
-        return this.state.selectOperator(BinaryOperator.Divide);
-      case '=':
+      case Action.Backspace:
+        return this.state.backspace();
+      case Action.Clear:
+        return Calculator.initial();
+      case Action.Evaluate:
         return this.state.evaluate();
       default:
         return this.state;
     }
   }
 
-  private nextExpression(key: string, next: Calculator): string {
+  private nextExpression(event: CalculatorEvent, next: Calculator): string {
     /*
-     * 按前后状态保留算式：等号与除零沿用旧式，结果变号或重置时清空。
+     * 错误态沿用旧算式；等号得到结果时在旧算式后补 " ="，其余返回空串，
+     * 由构造器按下一状态统一派生，不在此重复格式化。
      */
     if (next.phase === CalculatorPhase.Error) {
-      return this.state.phase === CalculatorPhase.Error
-        ? this.expression
-        : this.formatFormula(this.state);
-    }
-    if (next.phase === CalculatorPhase.ShowingResult) {
-      if (
-        key === '=' &&
-        this.state.phase === CalculatorPhase.EnteringNumber &&
-        this.state.input !== ''
-      ) {
-        return `${this.formatFormula(this.state)} =`;
-      }
-      if (key === '±' || key === '⌫' || key === 'AC') {
-        return '';
-      }
       return this.expression;
     }
-    if (next.operator !== null) {
-      return `${next.value.display()} ${symbol(next.operator)} ${next.input}`;
+    if (event === Action.Evaluate && next.phase === CalculatorPhase.ShowingResult) {
+      return `${this.expression} =`;
     }
     return '';
   }
@@ -87,15 +72,42 @@ export class CalculatorVM {
     return state.input !== '' ? state.input : state.value.display();
   }
 
-  private formatExpression(state: Calculator): string {
-    return state.operator !== null ? this.formatFormula(state) : '';
+  private formatFormula(state: Calculator): string {
+    return state.operator !== null
+      ? `${state.value.display()} ${symbol(state.operator)} ${state.input}`
+      : '';
   }
 
-  private formatFormula(state: Calculator): string {
-    if (state.operator !== null) {
-      return `${state.value.display()} ${symbol(state.operator)} ${state.input}`;
+  press(key: string): CalculatorVM {
+    /*
+     * 临时保留字符串按键入口，供旧界面编译；下一步删除。
+     */
+    if (key === 'AC') {
+      return this.dispatch(Action.Clear);
     }
-    return state.input !== '' ? state.input : state.value.display();
+    if (key.length === 1 && key >= '0' && key <= '9') {
+      return this.dispatch(new InputDigit(Number(key)));
+    }
+    switch (key) {
+      case '.':
+        return this.dispatch(Action.InputDecimal);
+      case '⌫':
+        return this.dispatch(Action.Backspace);
+      case '±':
+        return this.dispatch(Action.ToggleSign);
+      case '+':
+        return this.dispatch(new SelectOperator(BinaryOperator.Add));
+      case '−':
+        return this.dispatch(new SelectOperator(BinaryOperator.Subtract));
+      case '×':
+        return this.dispatch(new SelectOperator(BinaryOperator.Multiply));
+      case '÷':
+        return this.dispatch(new SelectOperator(BinaryOperator.Divide));
+      case '=':
+        return this.dispatch(Action.Evaluate);
+      default:
+        return this;
+    }
   }
 }
 

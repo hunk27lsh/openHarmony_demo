@@ -12,3 +12,4 @@
 - 整理代码风格：提取主题配色和日志常量，补充 `Rational` 零值与取反方法，测试改为表驱动。
 - 新增 `BinaryOperator` 数值枚举与 `CalculatorEvent` 强类型按键契约（`Action`、`InputDigit`、`SelectOperator`）。
 - 引入不可变 `CalculatorPhase` 阶段与语义计算方法；计算展示逻辑移出 Model。
+- CalculatorVM.dispatch 按类型分派事件，统一生成显示快照和最近算式。
