@@ -14,3 +14,4 @@
 - 引入不可变 `CalculatorPhase` 阶段与语义计算方法；计算展示逻辑移出 Model。
 - CalculatorVM.dispatch 按类型分派事件，统一生成显示快照和最近算式。
 - 基础键位配置外置；键盘派发强类型事件，移除字符串按键接口。
+- 新增双页复用：「打开 V2」进入 V2 状态管理页并返回 V1 页；两页各自持有独立 `CalculatorVM` 快照（状态互不共享），共用同一个 `dispatch` API。

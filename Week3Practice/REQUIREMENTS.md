@@ -29,6 +29,14 @@ V1 MVVM，不改 UI 布局。数据流：强类型事件 → `Calculator` 语义
 
 步骤：事件契约 → 模型 → VM 与测试 → 视图 → 整体回归；逐层迁移，每一步保持工程可编译。
 
+## V2 对照页面（IndexV2）
+
+新增独立页面 `pages/IndexV2.ets`（`@Entry @ComponentV2`），验证 V2 状态管理与既有组件复用：
+
+- **状态**：页面持有 `@Local snapshot: CalculatorVM`，事件回调中整体替换为 `dispatch(event)` 返回的新快照；V1 页面仍用 `@State snapshot` + `CalculatorBoard @Link`，两者互不影响。
+- **复用**：直接复用现有 `DisplayPanel`（传入 `expression`、`display` 两个标量）与 `Keypad`（`keys: BASIC_KEYS`、`onEvent` 回调），不复制业务逻辑、组件或 VM；不跨版本传递响应式对象。V2 键盘外层包 `Column.layoutWeight(1)`。
+- **导航**：V1 页面增加小按钮跳转到 V2（`pushUrl`），V2 页面按钮返回（`back`），两页在 `main_pages.json` 注册。配色沿用 `CalculatorTheme`，键盘布局保持完整四列五行。
+
 ## 扩展
 
 M+、M− 可在会话中增加独立寄存器，直接使用精确值，AC 只清当前计算。科学模式可替换即时求值器，单独处理优先级、函数和近似值，沿用显示组件和键盘事件接口。本次只实现有理数四则运算。
