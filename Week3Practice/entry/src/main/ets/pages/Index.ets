@@ -22,6 +22,19 @@ struct Index {
 
   build() {
     Column() {
+      Button('打开 V2')
+        .type(ButtonType.Normal)
+        .height(36)
+        .backgroundColor(CalculatorTheme.functionKeyBackground)
+        .fontColor(CalculatorTheme.normalKeyColor)
+        .fontSize(16)
+        .borderRadius(14)
+        .alignSelf(ItemAlign.Start)
+        .margin({ left: 16, right: 16, top: 10 })
+        .onClick(() => {
+          this.getUIContext().getRouter().pushUrl({url:'pages/IndexV2'});
+        })
+
       DisplayPanel({ expression: this.snapshot.expression, display: this.snapshot.display })
       CalculatorBoard({ snapshot: $snapshot })
     }
