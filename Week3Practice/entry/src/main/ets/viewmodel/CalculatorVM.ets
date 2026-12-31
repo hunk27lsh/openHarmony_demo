@@ -67,7 +67,7 @@ export class CalculatorVM {
 
   private formatDisplay(state: Calculator): string {
     if (state.phase === CalculatorPhase.Error) {
-      return '不能除以 0';
+      return 'Error';
     }
     return state.input !== '' ? state.input : state.value.display();
   }
