@@ -12,7 +12,7 @@ export class Rational {
 
   static of(n: bigint, d: bigint): Rational {
     if (d === ZERO) {
-      throw new Error('Zero denominator');
+      throw new Error('分母不能为 0');
     }
     let a = n < ZERO ? -n : n;
     let b = d < ZERO ? -d : d;
@@ -33,6 +33,14 @@ export class Rational {
 
   add(other: Rational): Rational {
     return Rational.of(this.n * other.d + other.n * this.d, this.d * other.d);
+  }
+
+  isZero(): boolean {
+    return this.n === ZERO;
+  }
+
+  negate(): Rational {
+    return Rational.of(-this.n, this.d);
   }
 
   sub(other: Rational): Rational {

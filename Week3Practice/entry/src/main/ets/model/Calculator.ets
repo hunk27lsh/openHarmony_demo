@@ -8,8 +8,13 @@ export class Calculator {
   readonly display: string;
   readonly expression: string;
 
-  private constructor(value: Rational, operator: string = '', input: string = '',
-    history: string = '', error: boolean = false) {
+  private constructor(
+    value: Rational,
+    operator: string = '',
+    input: string = '',
+    history: string = '',
+    error: boolean = false
+  ) {
     this.value = value;
     this.operator = operator;
     this.input = input;
@@ -37,19 +42,21 @@ export class Calculator {
       case '.':
         return this.input.includes('.') ? this : this.edit((this.input || '0') + '.');
       case '⌫':
-        if (!this.input) {
-          return this.operator ? this : Calculator.initial();
+        {
+          if (!this.input) {
+            return this.operator ? this : Calculator.initial();
+          }
+          const shortened = this.input.slice(0, -1);
+          return this.edit(shortened === '-' || !shortened ? '0' : shortened);
         }
-        const shortened = this.input.slice(0, -1);
-        return this.edit(shortened === '-' || !shortened ? '0' : shortened);
       case '±':
         if (this.input) {
           return this.edit(this.input.startsWith('-') ? this.input.slice(1) : '-' + this.input);
         }
-        if (this.operator || this.value.n === BigInt(0)) {
+        if (this.operator || this.value.isZero()) {
           return this.edit('-0');
         }
-        return new Calculator(Rational.of(-this.value.n, this.value.d));
+        return new Calculator(this.value.negate());
       case '+':
       case '−':
       case '×':
@@ -84,7 +91,7 @@ export class Calculator {
         result = this.value.mul(right);
         break;
       case '÷':
-        if (right.n === BigInt(0)) {
+        if (right.isZero()) {
           return new Calculator(right, '', '', this.expression, true);
         }
         result = this.value.div(right);
