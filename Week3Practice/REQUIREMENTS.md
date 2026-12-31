@@ -18,11 +18,16 @@ AC   ±   ⌫   ÷
 
 输入时保留小数点和末尾零。十进制字符串直接转为约分后的整数比，只有显示时才四舍五入到最多 12 位小数，去掉多余尾零。因此 `1 ÷ 3 × 3 =` 得 1。
 
-## 一次按键如何更新屏幕
+## 按键流程设计
 
-1. `views/Keypad` 按配置渲染键位和跨度，向 `CalculatorBoard` 报告按键。键盘不读取计算状态。
-2. `viewmodel/CalculatorVM` 将按键交给 `model/Calculator`，从返回的状态生成下一份显示快照。`Calculator` 管理输入、累计值、待执行符和阶段；`Rational` 负责精确四则运算。
-3. `pages/Index` 以 `@State` 持有快照，面板通过 `@Link` 整体写回。显示组件通过 `@Prop` 接收算式和结果。页面记录显示与隐藏，面板记录挂载与卸载。
+V1 MVVM，不改 UI 布局。数据流：强类型事件 → `Calculator` 语义方法 → VM 格式化 → 新快照 → 页面 `@State` → 显示组件 `@Prop`。
+
+- **模型**：`model/Calculator.ets` 导出阶段枚举 `CalculatorPhase`（`EnteringNumber`、`WaitingForOperand`、`ShowingResult`、`Error`），无待执行符用 `null`。`model/BinaryOperator.ets` 定义数值枚举 `Add`、`Subtract`、`Multiply`、`Divide`。`Calculator` 不可变，暴露语义方法 `inputDigit`、`inputDecimal`、`selectOperator`、`toggleSign`、`backspace`、`evaluate`；AC 用 `initial`。内部保留精确有理数和原始输入串，不处理按键字符或中文提示文案。
+- **事件契约**：`viewmodel/CalculatorEvent.ets` 导出 `Action` 枚举（`InputDecimal`、`ToggleSign`、`Backspace`、`Clear`、`Evaluate`）、携带 `digit: number` 的 `InputDigit(digit: number)`、携带 `operator: BinaryOperator` 的 `SelectOperator(operator: BinaryOperator)`，均为只读类，联合为 `CalculatorEvent`。
+- **VM**：`CalculatorVM.dispatch(event)` 解释事件、格式化最近算式与错误、返回新快照。
+- **视图**：`views/Keypad` 为外部键位配置，`id` 仅用于渲染、`label` 仅用于显示、`event` 强类型；`CalculatorBoard` 经 `@Link` 整体写回。保留页面 `@State`、显示组件 `@Prop` 与生命周期。
+
+步骤：事件契约 → 模型 → VM 与测试 → 视图 → 整体回归；逐层迁移，每一步保持工程可编译。
 
 ## 扩展
 
